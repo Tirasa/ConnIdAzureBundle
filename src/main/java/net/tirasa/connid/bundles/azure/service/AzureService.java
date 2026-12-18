@@ -30,11 +30,11 @@ import java.io.InputStream;
 import java.net.MalformedURLException;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
@@ -233,6 +233,8 @@ public class AzureService {
         return request -> Mono.fromCallable(this::getLegacyToken);
     }
 
+    // MSAL4J deprecated the ROPC flow; keep it only for legacy username/password compatibility.
+    @SuppressWarnings("deprecation")
     private AccessToken getLegacyToken() {
         if (authenticationResult == null || StringUtil.isBlank(authenticationResult.accessToken())
                 || new Date().after(authenticationResult.expiresOnDate())) {
@@ -247,7 +249,7 @@ public class AzureService {
                         .authority(config.getAuthority())
                         .build();
                 UserNamePasswordParameters parameters = UserNamePasswordParameters.builder(
-                        Collections.singleton(config.getScopes()),
+                        Set.of(config.getScopes()),
                         config.getUsername(),
                         config.getPassword().toCharArray()).build();
                 authenticationResult = application.acquireToken(parameters).join();

@@ -23,7 +23,7 @@
   <parent>
     <groupId>net.tirasa.connid</groupId>
     <artifactId>connid</artifactId>
-    <version>1.5.2.1</version>
+    <version>1.7.2.0</version>
   </parent>
     
   <groupId>net.tirasa.connid.bundles</groupId>
@@ -63,14 +63,13 @@
   </ciManagement>
   
   <properties>
-    <connid.version>1.5.2.1</connid.version>
+    <connid.version>1.7.2.0</connid.version>
 
-    <microsoft.graph.version>6.75.0</microsoft.graph.version>
+    <microsoft.graph.version>6.76.0</microsoft.graph.version>
     <azure.identity.version>1.19.1</azure.identity.version>
     <azure.msal4j.version>1.26.1</azure.msal4j.version>
-     
-    <java.version>1.8</java.version>
-        
+
+    <targetJdk>21</targetJdk>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
@@ -140,8 +139,7 @@
         <version>3.16.0</version>
         <inherited>false</inherited>
         <configuration>
-          <source>${java.version}</source>
-          <target>${java.version}</target>
+          <release>${targetJdk}</release>
           <useIncrementalCompilation>false</useIncrementalCompilation>
           <showWarnings>true</showWarnings>
           <showDeprecation>true</showDeprecation>
@@ -152,24 +150,10 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-checkstyle-plugin</artifactId>
-        <version>3.6.0</version>
         <configuration>
-          <configLocation>${basedir}/src/main/resources/checkstyle.xml</configLocation>
-          <sourceDirectories>
-            <sourceDirectory>${project.build.sourceDirectory}</sourceDirectory>
-            <sourceDirectory>${project.build.testSourceDirectory}</sourceDirectory>
-          </sourceDirectories>
-          <skip>${skipTests}</skip>
+          <configLocation>https://raw.githubusercontent.com/Tirasa/ConnId/master/java/src/main/resources/checkstyle.xml</configLocation>
+          <includeTestSourceDirectory>true</includeTestSourceDirectory>
         </configuration>
-        <executions>
-          <execution>
-            <id>checkstyle-check</id>
-            <phase>verify</phase>
-            <goals>
-              <goal>check</goal>
-            </goals>
-          </execution>
-        </executions>
       </plugin>
 
       <plugin>
@@ -194,33 +178,33 @@
       <plugin>
         <groupId>org.apache.rat</groupId>
         <artifactId>apache-rat-plugin</artifactId>
-        <version>0.17</version>
+        <version>0.18</version>
         <configuration>
-          <excludes>
-            <exclude>**/nbactions.xml</exclude>
-            <exclude>**/nb-configuration.xml</exclude>
-            <exclude>**/META-INF/cxf/**</exclude>
-            <exclude>**/META-INF/services/**</exclude>
-            <exclude>**/META-INF/MANIFEST.MF</exclude>
-            <exclude>**/*.csv</exclude>
-            <exclude>**/archetype-resources/**</exclude>
-            <exclude>**/AdminLTE*/**</exclude>
-            <exclude>**/goal.txt</exclude>
-            <exclude>**/rat.txt</exclude>
-            <exclude>**/build-copy-javadoc-files.xml</exclude>
-            <exclude>**/maven-eclipse.xml</exclude>
-            <exclude>**/*.iml</exclude>
-            <exclude>**/*.log</exclude>
-            <exclude>**/.externalToolBuilders/**</exclude>
-            <exclude>.git/**</exclude>
-            <exclude>.idea/**</exclude>
-            <exclude>**/.settings/**</exclude>
-            <exclude>**/.*</exclude>
-            <exclude>**/*.lst</exclude>
-            <exclude>**/*.json</exclude>
-            <exclude>**/banner.txt</exclude>
-            <exclude>**/target/**</exclude>
-          </excludes>
+          <inputExcludes>
+            <inputExclude>**/nbactions.xml</inputExclude>
+            <inputExclude>**/nb-configuration.xml</inputExclude>
+            <inputExclude>**/META-INF/cxf/**</inputExclude>
+            <inputExclude>**/META-INF/services/**</inputExclude>
+            <inputExclude>**/META-INF/MANIFEST.MF</inputExclude>
+            <inputExclude>**/*.csv</inputExclude>
+            <inputExclude>**/archetype-resources/**</inputExclude>
+            <inputExclude>**/AdminLTE*/**</inputExclude>
+            <inputExclude>**/goal.txt</inputExclude>
+            <inputExclude>**/rat.txt</inputExclude>
+            <inputExclude>**/build-copy-javadoc-files.xml</inputExclude>
+            <inputExclude>**/maven-eclipse.xml</inputExclude>
+            <inputExclude>**/*.iml</inputExclude>
+            <inputExclude>**/*.log</inputExclude>
+            <inputExclude>**/.externalToolBuilders/**</inputExclude>
+            <inputExclude>.git/**</inputExclude>
+            <inputExclude>.idea/**</inputExclude>
+            <inputExclude>**/.settings/**</inputExclude>
+            <inputExclude>**/.*</inputExclude>
+            <inputExclude>**/*.lst</inputExclude>
+            <inputExclude>**/*.json</inputExclude>
+            <inputExclude>**/banner.txt</inputExclude>
+            <inputExclude>**/target/**</inputExclude>
+          </inputExcludes>
         </configuration>
         <executions>
           <execution>
@@ -236,6 +220,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.7.0</version>
         <inherited>true</inherited>
         <configuration>
           <skip>false</skip>
@@ -246,6 +231,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>ianal-maven-plugin</artifactId>
+        <version>1.0-alpha-1</version>
         <configuration>
           <skip>true</skip>
         </configuration>

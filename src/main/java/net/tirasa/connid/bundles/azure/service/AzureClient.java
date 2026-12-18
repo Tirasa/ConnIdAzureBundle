@@ -28,7 +28,6 @@ import com.microsoft.graph.models.User;
 import com.microsoft.graph.models.UserCollectionResponse;
 import com.microsoft.graph.users.item.assignlicense.AssignLicensePostRequestBody;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -58,7 +57,7 @@ public class AzureClient extends AzureService {
             req.queryParameters.orderby = new String[] { AzureAttributes.USER_DISPLAY_NAME };
         });
 
-        return Optional.ofNullable(result).map(UserCollectionResponse::getValue).orElse(Collections.emptyList());
+        return Optional.ofNullable(result).map(UserCollectionResponse::getValue).orElse(List.of());
     }
 
     /**
@@ -114,7 +113,7 @@ public class AzureClient extends AzureService {
             req.headers.add("ConsistencyLevel", "eventual");
         });
 
-        return Optional.ofNullable(result).map(UserCollectionResponse::getValue).orElse(Collections.emptyList());
+        return Optional.ofNullable(result).map(UserCollectionResponse::getValue).orElse(List.of());
     }
 
     /**
@@ -182,7 +181,7 @@ public class AzureClient extends AzureService {
             req.queryParameters.orderby = new String[] { AzureAttributes.GROUP_DISPLAY_NAME };
         });
 
-        return Optional.ofNullable(result).map(GroupCollectionResponse::getValue).orElse(Collections.emptyList());
+        return Optional.ofNullable(result).map(GroupCollectionResponse::getValue).orElse(List.of());
     }
 
     /**
@@ -270,7 +269,7 @@ public class AzureClient extends AzureService {
             req.headers.add("ConsistencyLevel", "eventual");
         });
 
-        return Optional.ofNullable(result).map(GroupCollectionResponse::getValue).orElse(Collections.emptyList());
+        return Optional.ofNullable(result).map(GroupCollectionResponse::getValue).orElse(List.of());
     }
 
     /**
@@ -357,7 +356,7 @@ public class AzureClient extends AzureService {
 
         return Optional.ofNullable(result).
                 map(SubscribedSkuCollectionResponse::getValue).
-                orElse(Collections.emptyList());
+                orElse(List.of());
     }
 
     /**
@@ -372,7 +371,7 @@ public class AzureClient extends AzureService {
         SubscribedSkuCollectionResponse result = getGraphServiceClient().subscribedSkus().get();
 
         if (result == null) {
-            return Collections.emptyList();
+            return List.of();
         }
 
         return result.getValue().stream().

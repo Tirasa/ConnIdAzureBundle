@@ -30,7 +30,6 @@ import com.microsoft.graph.users.item.assignlicense.AssignLicensePostRequestBody
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -558,7 +557,7 @@ public class AzureConnector implements
                     AssignedLicense assignedLicense = new AssignedLicense();
                     assignedLicense.setSkuId(UUID.fromString(license.toString()));
                     AssignLicensePostRequestBody body = new AssignLicensePostRequestBody();
-                    body.setAddLicenses(Collections.singletonList(assignedLicense));
+                    body.setAddLicenses(List.of(assignedLicense));
 
                     try {
                         client.assignLicense(createdUser.getId(), body);
@@ -795,7 +794,7 @@ public class AzureConnector implements
                             AssignedLicense assignedLicense = new AssignedLicense();
                             assignedLicense.setSkuId(newLicense);
                             AssignLicensePostRequestBody body = new AssignLicensePostRequestBody();
-                            body.setAddLicenses(Collections.singletonList(assignedLicense));
+                            body.setAddLicenses(List.of(assignedLicense));
 
                             // executing an assignment per single license in order to skip errors from invalid licenses
                             try {

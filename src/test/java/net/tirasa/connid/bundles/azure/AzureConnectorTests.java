@@ -33,7 +33,6 @@ import com.microsoft.graph.users.item.assignlicense.AssignLicensePostRequestBody
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedList;
@@ -302,7 +301,7 @@ public class AzureConnectorTests {
                 // add a license
                 userAttrs.add(AttributeBuilder.build(AzureAttributes.USER_USAGE_LOCATION, USAGE_LOCATION));
                 userAttrs.add(AttributeBuilder.build(AzureAttributes.AZURE_LICENSE_NAME,
-                        Collections.singletonList(VALID_LICENSE)));
+                        List.of(VALID_LICENSE)));
             }
 
             created = connector.create(ObjectClass.ACCOUNT, userAttrs, new OperationOptionsBuilder().build());
@@ -396,7 +395,7 @@ public class AzureConnectorTests {
             if (testLicenses()) {
                 // licenses update - remove all
                 userAttrs.add(AttributeBuilder.build(AzureAttributes.USER_USAGE_LOCATION, USAGE_LOCATION));
-                userAttrs.add(AttributeBuilder.build(AzureAttributes.AZURE_LICENSE_NAME, Collections.emptyList()));
+                userAttrs.add(AttributeBuilder.build(AzureAttributes.AZURE_LICENSE_NAME, List.of()));
             }
 
             updated = connector.update(
@@ -728,7 +727,7 @@ public class AzureConnectorTests {
                 group365.setMailNickname("testgroup-" + uid);
                 group365.setMailEnabled(true);
                 group365.setSecurityEnabled(false);
-                group365.setGroupTypes(Collections.singletonList("Unified"));
+                group365.setGroupTypes(List.of("Unified"));
 
                 Group group365Created = client.createGroup(group365);
                 assertNotNull(group365Created);
@@ -786,7 +785,7 @@ public class AzureConnectorTests {
             AssignedLicense assignedLicense = new AssignedLicense();
             assignedLicense.setSkuId(UUID.fromString(VALID_LICENSE));
             AssignLicensePostRequestBody body = new AssignLicensePostRequestBody();
-            body.setAddLicenses(Collections.singletonList(assignedLicense));
+            body.setAddLicenses(List.of(assignedLicense));
             LOG.info("New assignedLicense : {0}", assignedLicense);
             client.assignLicense(testUser, body);
 
@@ -800,7 +799,7 @@ public class AzureConnectorTests {
 
             // REMOVE LICENSE FROM USER
             body = new AssignLicensePostRequestBody();
-            body.setRemoveLicenses(Collections.singletonList(UUID.fromString(VALID_LICENSE)));
+            body.setRemoveLicenses(List.of(UUID.fromString(VALID_LICENSE)));
             LOG.info("New assignedLicense : {0}", assignedLicense);
             client.assignLicense(testUser, body);
 
