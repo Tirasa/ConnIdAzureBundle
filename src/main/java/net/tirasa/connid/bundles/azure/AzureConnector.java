@@ -15,7 +15,6 @@
  */
 package net.tirasa.connid.bundles.azure;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.microsoft.graph.models.AssignedLicense;
 import com.microsoft.graph.models.AssignedPlan;
 import com.microsoft.graph.models.DirectoryObject;
@@ -27,9 +26,9 @@ import com.microsoft.graph.models.SubscribedSku;
 import com.microsoft.graph.models.User;
 import com.microsoft.graph.models.UserCollectionResponse;
 import com.microsoft.graph.users.item.assignlicense.AssignLicensePostRequestBody;
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -83,103 +82,72 @@ public class AzureConnector implements
     private static void doUserSetAttribute(final String name, final List<Object> values, final User user) {
         Object value = values.isEmpty() ? null : values.get(0);
         switch (name) {
-            case "displayName":
+            case "displayName" ->
                 user.setDisplayName((String) value);
-                break;
-            case "id":
+            case "id" ->
                 user.setId((String) value);
-                break;
-            case "city":
+            case "city" ->
                 user.setCity((String) value);
-                break;
-            case "country":
+            case "country" ->
                 user.setCountry((String) value);
-                break;
-            case "department":
+            case "department" ->
                 user.setDepartment((String) value);
-                break;
-            case "businessPhones":
+            case "businessPhones" ->
                 user.setBusinessPhones(new ArrayList<>((List<String>) (List<?>) values));
-                break;
-            case "givenName":
+            case "givenName" ->
                 user.setGivenName((String) value);
-                break;
-            case "onPremisesImmutableId":
+            case "onPremisesImmutableId" ->
                 user.setOnPremisesImmutableId((String) value);
-                break;
-            case "jobTitle":
+            case "jobTitle" ->
                 user.setJobTitle((String) value);
-                break;
-            case "mail":
+            case "mail" ->
                 user.setMail((String) value);
-                break;
-            case "mobilePhone":
+            case "mobilePhone" ->
                 user.setMobilePhone((String) value);
-                break;
-            case "passwordPolicies":
+            case "passwordPolicies" ->
                 user.setPasswordPolicies((String) value);
-                break;
-            case "preferredLanguage":
+            case "preferredLanguage" ->
                 user.setPreferredLanguage((String) value);
-                break;
-            case "officeLocation":
+            case "officeLocation" ->
                 user.setOfficeLocation((String) value);
-                break;
-            case "postalCode":
+            case "postalCode" ->
                 user.setPostalCode((String) value);
-                break;
-            case "state":
+            case "state" ->
                 user.setState((String) value);
-                break;
-            case "streetAddress":
+            case "streetAddress" ->
                 user.setStreetAddress((String) value);
-                break;
-            case "surname":
+            case "surname" ->
                 user.setSurname((String) value);
-                break;
-            case "usageLocation":
+            case "usageLocation" ->
                 user.setUsageLocation((String) value);
-                break;
-            case "userPrincipalName":
+            case "userPrincipalName" ->
                 user.setUserPrincipalName((String) value);
-                break;
-            case "companyName":
+            case "companyName" ->
                 user.setCompanyName((String) value);
-                break;
-            case "creationType":
+            case "creationType" ->
                 user.setCreationType((String) value);
-                break;
-            case "employeeId":
+            case "employeeId" ->
                 user.setEmployeeId((String) value);
-                break;
-            case "onPremisesDistinguishedName":
+            case "onPremisesDistinguishedName" ->
                 user.setOnPremisesDistinguishedName((String) value);
-                break;
-            case "onPremisesSecurityIdentifier":
+            case "onPremisesSecurityIdentifier" ->
                 user.setOnPremisesSecurityIdentifier((String) value);
-                break;
-            case "showInAddressList":
+            case "showInAddressList" ->
                 user.setShowInAddressList((Boolean) value);
-                break;
-            case "proxyAddresses":
+            case "proxyAddresses" ->
                 user.setProxyAddresses(new ArrayList<>((List<String>) (List<?>) values));
-                break;
-            case "userType":
+            case "userType" ->
                 user.setUserType((String) value);
-                break;
-            case "otherMails":
+            case "otherMails" ->
                 user.setOtherMails(new ArrayList<>((List<String>) (List<?>) values));
-                break;
-            case "provisionedPlans":
+            case "provisionedPlans" ->
                 user.setProvisionedPlans(new ArrayList<>((List<ProvisionedPlan>) (List<?>) values));
-                break;
-            case "assignedLicenses":
+            case "assignedLicenses" ->
                 user.setAssignedLicenses(new ArrayList<>((List<AssignedLicense>) (List<?>) values));
-                break;
-            case "assignedPlans":
+            case "assignedPlans" ->
                 user.setAssignedPlans(new ArrayList<>((List<AssignedPlan>) (List<?>) values));
-                break;
-            default:
+            default -> {
+            }
         }
     }
 
@@ -187,61 +155,60 @@ public class AzureConnector implements
     private static void doGroupSetAttribute(final String name, final List<Object> values, final Group group) {
         Object value = values.isEmpty() ? null : values.get(0);
         switch (name) {
-            case "id":
+            case "id" ->
                 group.setId((String) value);
-                break;
-            case "mail":
+            case "mail" ->
                 group.setMail((String) value);
-                break;
-            case "mailEnabled":
+            case "mailEnabled" ->
                 group.setMailEnabled((Boolean) value);
-                break;
-            case "onPremisesSecurityIdentifier":
+            case "onPremisesSecurityIdentifier" ->
                 group.setOnPremisesSecurityIdentifier((String) value);
-                break;
-            case "proxyAddresses":
+            case "proxyAddresses" ->
                 group.setProxyAddresses(new ArrayList<>((List<String>) (List<?>) values));
-                break;
-            case "description":
+            case "description" ->
                 group.setDescription((String) value);
-                break;
-            case "securityEnabled":
+            case "securityEnabled" ->
                 group.setSecurityEnabled((Boolean) value);
-                break;
-            case "classification":
+            case "classification" ->
                 group.setClassification((String) value);
-                break;
-            case "groupTypes":
+            case "groupTypes" ->
                 group.setGroupTypes(new ArrayList<>((List<String>) (List<?>) values));
-                break;
-            case "preferredLanguage":
+            case "preferredLanguage" ->
                 group.setPreferredLanguage((String) value);
-                break;
-            case "securityIdentifier":
+            case "securityIdentifier" ->
                 group.setSecurityIdentifier((String) value);
-                break;
-            case "theme":
+            case "theme" ->
                 group.setTheme((String) value);
-                break;
-            case "visibility":
+            case "visibility" ->
                 group.setVisibility((String) value);
-                break;
-            case AzureAttributes.GROUP_MAIL_NICKNAME:
+            case AzureAttributes.GROUP_MAIL_NICKNAME ->
                 group.setMailNickname((String) value);
-                break;
-            case AzureAttributes.GROUP_DISPLAY_NAME:
+            case AzureAttributes.GROUP_DISPLAY_NAME ->
                 group.setDisplayName((String) value);
-                break;
-            case "allowExternalSenders":
+            case "allowExternalSenders" ->
                 group.setAllowExternalSenders((Boolean) value);
-                break;
-            case "autoSubscribeNewMembers":
+            case "autoSubscribeNewMembers" ->
                 group.setAutoSubscribeNewMembers((Boolean) value);
-                break;
-            case "preferredDataLocation":
+            case "preferredDataLocation" ->
                 group.setPreferredDataLocation((String) value);
-                break;
-            default:
+            default -> {
+            }
+        }
+    }
+
+    private static void addAttribute(final Set<Attribute> attrs, final String name, final Object value) {
+        if (value == null) {
+            return;
+        }
+
+        if (value instanceof Boolean) {
+            attrs.add(AttributeBuilder.build(name, value));
+        } else if (value instanceof Collection<?> collection) {
+            attrs.add(AttributeBuilder.build(name, collection.stream()
+                    .map(elem -> elem == null ? "" : elem.toString())
+                    .toList()));
+        } else {
+            attrs.add(AttributeBuilder.build(name, value.toString()));
         }
     }
 
@@ -435,8 +402,8 @@ public class AzureConnector implements
                     groups.forEach(group -> handler.handle(fromGroup(group, attributesToGet)));
                 }
 
-                if (handler instanceof SearchResultsHandler) {
-                    ((SearchResultsHandler) handler).handleResult(new SearchResult(cookie, remainingResults));
+                if (handler instanceof SearchResultsHandler searchResultsHandler) {
+                    searchResultsHandler.handleResult(new SearchResult(cookie, remainingResults));
                 }
 
             } else {
@@ -479,8 +446,8 @@ public class AzureConnector implements
                     }
                 }
 
-                if (handler instanceof SearchResultsHandler) {
-                    ((SearchResultsHandler) handler).handleResult(new SearchResult(null, -1));
+                if (handler instanceof SearchResultsHandler searchResultsHandler) {
+                    searchResultsHandler.handleResult(new SearchResult(null, -1));
                 }
             }
         } else {
@@ -619,7 +586,7 @@ public class AzureConnector implements
                 while (groups != null) {
                     groups.getValue().stream().filter(Group.class::isInstance).map(Group.class::cast).
                             forEach(group -> client.
-                            deleteUserFromGroup(uid.getUidValue(), group.getId()));
+                                    deleteUserFromGroup(uid.getUidValue(), group.getId()));
 
                     // Get the next page
                     String odataNextLink = groups.getOdataNextLink();
@@ -718,7 +685,7 @@ public class AzureConnector implements
                 while (groups != null) {
                     groups.getValue().stream().filter(Group.class::isInstance).map(Group.class::cast).
                             forEach(group -> client.
-                            deleteUserFromGroup(uid.getUidValue(), group.getId()));
+                                    deleteUserFromGroup(uid.getUidValue(), group.getId()));
 
                     // Get the next page
                     String odataNextLink = groups.getOdataNextLink();
@@ -863,7 +830,7 @@ public class AzureConnector implements
         return client;
     }
 
-    private ConnectorObject fromUser(final User user, final Set<String> attributesToGet) {
+    protected ConnectorObject fromUser(final User user, final Set<String> attributesToGet) {
         ConnectorObjectBuilder builder = new ConnectorObjectBuilder();
         builder.setObjectClass(ObjectClass.ACCOUNT);
         builder.setUid(user.getId());
@@ -872,170 +839,59 @@ public class AzureConnector implements
         try {
             Set<Attribute> attrs = new HashSet<>();
 
-            Field[] fields = User.class.getDeclaredFields();
-            for (Field field : fields) {
-                if (field.getAnnotation(JsonIgnore.class) == null) {
-                    field.setAccessible(true);
-                    if (field.getName().equals(AzureAttributes.USER_PASSWORD_PROFILE)
-                            && user.getPasswordProfile() != null && user.getPasswordProfile().getPassword() != null) {
-
-                        attrs.add(AttributeBuilder.build(AzureAttributes.USER_PASSWORD_PROFILE,
-                                new GuardedString(user.getPasswordProfile().getPassword().toCharArray())));
-                    } else if (field.getName().equals(AzureAttributes.USER_ACCOUNT_ENABLED)
-                            && user.getAccountEnabled() != null) {
-                        attrs.add(AttributeBuilder.build(
-                                AzureAttributes.USER_ACCOUNT_ENABLED, user.getAccountEnabled()));
-                    } else {
-                        switch (field.getName()) {
-                            case "displayName":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getDisplayName(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "id":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getId(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "userPrincipalName":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getUserPrincipalName(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "city":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getCity(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "country":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getCountry(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "department":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getDepartment(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "businessPhones":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getBusinessPhones(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "givenName":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getGivenName(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "onPremisesImmutableId":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(
-                                        user.getOnPremisesImmutableId(), field.getName(), field.getType()).build());
-                                break;
-                            case "jobTitle":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getJobTitle(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "mail":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getMail(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "mobilePhone":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getMobilePhone(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "preferredLanguage":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getPreferredLanguage(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "officeLocation":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getOfficeLocation(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "postalCode":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getPostalCode(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "state":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getState(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "streetAddress":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getStreetAddress(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "surname":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getSurname(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "usageLocation":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getUsageLocation(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "companyName":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getCompanyName(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "creationType":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getCreationType(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "employeeId":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getEmployeeId(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "onPremisesDistinguishedName":
-                                attrs.add(AzureAttributes.
-                                        doBuildAttributeFromClassField(user.getOnPremisesDistinguishedName(),
-                                                field.getName(), field.getType()).build());
-                                break;
-                            case "onPremisesSecurityIdentifier":
-                                attrs.add(AzureAttributes.
-                                        doBuildAttributeFromClassField(user.getOnPremisesSecurityIdentifier(),
-                                                field.getName(), field.getType()).build());
-                                break;
-                            case "showInAddressList":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getShowInAddressList(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "proxyAddresses":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getProxyAddresses(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "userType":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getUserType(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "otherMails":
-                                attrs.add(AzureAttributes.doBuildAttributeFromClassField(user.getOtherMails(),
-                                        field.getName(), field.getType()).build());
-                                break;
-                            case "provisionedPlans":
-                                List<String> provisionedPlans = user.getProvisionedPlans() == null
-                                        ? null
-                                        : user.getProvisionedPlans().stream()
-                                                .map(ProvisionedPlan::getService)
-                                                .collect(Collectors.toList());
-                                attrs.add(new AttributeBuilder().build(field.getName(), provisionedPlans));
-                                break;
-                            case "assignedLicenses":
-                                List<String> assignedLicenses = user.getAssignedLicenses() == null
-                                        ? null
-                                        : user.getAssignedLicenses().stream()
-                                                .map(assignedLicense
-                                                        -> assignedLicense.getSkuId() == null
-                                                ? ""
-                                                : assignedLicense.getSkuId().toString())
-                                                .collect(Collectors.toList());
-                                attrs.add(new AttributeBuilder().build(field.getName(), assignedLicenses));
-                                break;
-                            case "assignedPlans":
-                                List<String> assignedPlans = user.getAssignedPlans() == null
-                                        ? null
-                                        : user.getAssignedPlans().stream()
-                                                .map(assignedPlan
-                                                        -> assignedPlan.getServicePlanId() == null
-                                                ? ""
-                                                : assignedPlan.getServicePlanId().toString())
-                                                .collect(Collectors.toList());
-                                attrs.add(new AttributeBuilder().build(field.getName(), assignedPlans));
-                                break;
-                            default:
-                        }
-                    }
-                }
+            if (user.getPasswordProfile() != null && user.getPasswordProfile().getPassword() != null) {
+                attrs.add(AttributeBuilder.build(AzureAttributes.USER_PASSWORD_PROFILE,
+                        new GuardedString(user.getPasswordProfile().getPassword().toCharArray())));
             }
+
+            addAttribute(attrs, AzureAttributes.USER_ACCOUNT_ENABLED, user.getAccountEnabled());
+            addAttribute(attrs, "displayName", user.getDisplayName());
+            addAttribute(attrs, "id", user.getId());
+            addAttribute(attrs, "userPrincipalName", user.getUserPrincipalName());
+            addAttribute(attrs, "city", user.getCity());
+            addAttribute(attrs, "country", user.getCountry());
+            addAttribute(attrs, "department", user.getDepartment());
+            addAttribute(attrs, "businessPhones", user.getBusinessPhones());
+            addAttribute(attrs, "givenName", user.getGivenName());
+            addAttribute(attrs, "onPremisesImmutableId", user.getOnPremisesImmutableId());
+            addAttribute(attrs, "jobTitle", user.getJobTitle());
+            addAttribute(attrs, "mail", user.getMail());
+            addAttribute(attrs, "mobilePhone", user.getMobilePhone());
+            addAttribute(attrs, "preferredLanguage", user.getPreferredLanguage());
+            addAttribute(attrs, "officeLocation", user.getOfficeLocation());
+            addAttribute(attrs, "postalCode", user.getPostalCode());
+            addAttribute(attrs, "state", user.getState());
+            addAttribute(attrs, "streetAddress", user.getStreetAddress());
+            addAttribute(attrs, "surname", user.getSurname());
+            addAttribute(attrs, "usageLocation", user.getUsageLocation());
+            addAttribute(attrs, "companyName", user.getCompanyName());
+            addAttribute(attrs, "creationType", user.getCreationType());
+            addAttribute(attrs, "employeeId", user.getEmployeeId());
+            addAttribute(attrs, "onPremisesDistinguishedName", user.getOnPremisesDistinguishedName());
+            addAttribute(attrs, "onPremisesSecurityIdentifier", user.getOnPremisesSecurityIdentifier());
+            addAttribute(attrs, "showInAddressList", user.getShowInAddressList());
+            addAttribute(attrs, "proxyAddresses", user.getProxyAddresses());
+            addAttribute(attrs, "userType", user.getUserType());
+            addAttribute(attrs, "otherMails", user.getOtherMails());
+            addAttribute(attrs, "provisionedPlans", user.getProvisionedPlans() == null
+                    ? null
+                    : user.getProvisionedPlans().stream()
+                            .map(ProvisionedPlan::getService)
+                            .toList());
+            addAttribute(attrs, "assignedLicenses", user.getAssignedLicenses() == null
+                    ? null
+                    : user.getAssignedLicenses().stream()
+                            .map(assignedLicense -> assignedLicense.getSkuId() == null
+                                    ? ""
+                                    : assignedLicense.getSkuId().toString())
+                            .toList());
+            addAttribute(attrs, "assignedPlans", user.getAssignedPlans() == null
+                    ? null
+                    : user.getAssignedPlans().stream()
+                            .map(assignedPlan -> assignedPlan.getServicePlanId() == null
+                                    ? ""
+                                    : assignedPlan.getServicePlanId().toString())
+                            .toList());
 
             for (Attribute toAttribute : attrs) {
                 String attributeName = toAttribute.getName();
@@ -1076,7 +932,7 @@ public class AzureConnector implements
         return builder.build();
     }
 
-    private ConnectorObject fromGroup(final Group group, final Set<String> attributesToGet) {
+    protected ConnectorObject fromGroup(final Group group, final Set<String> attributesToGet) {
         ConnectorObjectBuilder builder = new ConnectorObjectBuilder();
         builder.setObjectClass(ObjectClass.GROUP);
         builder.setUid(group.getId());
@@ -1085,85 +941,25 @@ public class AzureConnector implements
         try {
             Set<Attribute> attrs = new HashSet<>();
 
-            Field[] fields = Group.class.getDeclaredFields();
-            for (Field field : fields) {
-                field.setAccessible(true);
-                switch (field.getName()) {
-                    case "id":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getId(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "mail":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getMail(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "mailEnabled":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getMailEnabled(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "onPremisesSecurityIdentifier":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(
-                                group.getOnPremisesSecurityIdentifier(), field.getName(), field.getType()).build());
-                        break;
-                    case "proxyAddresses":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getProxyAddresses(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "description":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getDescription(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "securityEnabled":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getSecurityEnabled(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "classification":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getClassification(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "groupTypes":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getGroupTypes(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "preferredLanguage":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getPreferredLanguage(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "securityIdentifier":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getSecurityIdentifier(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "theme":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getTheme(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "visibility":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getVisibility(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case AzureAttributes.GROUP_MAIL_NICKNAME:
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getMailNickname(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case AzureAttributes.GROUP_DISPLAY_NAME:
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getDisplayName(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "allowExternalSenders":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getAllowExternalSenders(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "autoSubscribeNewMembers":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getAutoSubscribeNewMembers(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "preferredDataLocation":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(group.getPreferredDataLocation(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    default:
-                }
-            }
+            addAttribute(attrs, "id", group.getId());
+            addAttribute(attrs, "mail", group.getMail());
+            addAttribute(attrs, "mailEnabled", group.getMailEnabled());
+            addAttribute(attrs, "onPremisesSecurityIdentifier", group.getOnPremisesSecurityIdentifier());
+            addAttribute(attrs, "proxyAddresses", group.getProxyAddresses());
+            addAttribute(attrs, "description", group.getDescription());
+            addAttribute(attrs, "securityEnabled", group.getSecurityEnabled());
+            addAttribute(attrs, "classification", group.getClassification());
+            addAttribute(attrs, "groupTypes", group.getGroupTypes());
+            addAttribute(attrs, "preferredLanguage", group.getPreferredLanguage());
+            addAttribute(attrs, "securityIdentifier", group.getSecurityIdentifier());
+            addAttribute(attrs, "theme", group.getTheme());
+            addAttribute(attrs, "visibility", group.getVisibility());
+            addAttribute(attrs, AzureAttributes.GROUP_MAIL_NICKNAME, group.getMailNickname());
+            addAttribute(attrs, AzureAttributes.GROUP_DISPLAY_NAME, group.getDisplayName());
+            addAttribute(attrs, "allowExternalSenders", group.getAllowExternalSenders());
+            addAttribute(attrs, "autoSubscribeNewMembers", group.getAutoSubscribeNewMembers());
+            addAttribute(attrs, "preferredDataLocation", group.getPreferredDataLocation());
+
             for (Attribute toAttribute : attrs) {
                 String attributeName = toAttribute.getName();
                 for (String attributeToGetName : attributesToGet) {
@@ -1191,7 +987,7 @@ public class AzureConnector implements
         return builder.build();
     }
 
-    private ConnectorObject fromLicense(final SubscribedSku subscribedSku, final Set<String> attributesToGet) {
+    ConnectorObject fromLicense(final SubscribedSku subscribedSku, final Set<String> attributesToGet) {
         ConnectorObjectBuilder builder = new ConnectorObjectBuilder();
         builder.setObjectClass(new ObjectClass(AzureAttributes.AZURE_LICENSE_NAME));
         builder.setUid(subscribedSku.getId());
@@ -1200,45 +996,15 @@ public class AzureConnector implements
         try {
             Set<Attribute> attrs = new HashSet<>();
 
-            Field[] fields = SubscribedSku.class.getDeclaredFields();
-            for (Field field : fields) {
-                field.setAccessible(true);
-                switch (field.getName()) {
-                    case "id":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(subscribedSku.getId(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "appliesTo":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(subscribedSku.getAppliesTo(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "capabilityStatus":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(subscribedSku.getCapabilityStatus(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "consumedUnits":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(subscribedSku.getConsumedUnits(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "prepaidUnits":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(subscribedSku.getPrepaidUnits(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "servicePlans":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(subscribedSku.getServicePlans(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "skuPartNumber":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(subscribedSku.getSkuPartNumber(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    case "oDataType":
-                        attrs.add(AzureAttributes.doBuildAttributeFromClassField(subscribedSku.getOdataType(),
-                                field.getName(), field.getType()).build());
-                        break;
-                    default:
-                }
-            }
+            addAttribute(attrs, "id", subscribedSku.getId());
+            addAttribute(attrs, "appliesTo", subscribedSku.getAppliesTo());
+            addAttribute(attrs, "capabilityStatus", subscribedSku.getCapabilityStatus());
+            addAttribute(attrs, "consumedUnits", subscribedSku.getConsumedUnits());
+            addAttribute(attrs, "prepaidUnits", subscribedSku.getPrepaidUnits());
+            addAttribute(attrs, "servicePlans", subscribedSku.getServicePlans());
+            addAttribute(attrs, "skuPartNumber", subscribedSku.getSkuPartNumber());
+            addAttribute(attrs, "oDataType", subscribedSku.getOdataType());
+
             for (Attribute toAttribute : attrs) {
                 String attributeName = toAttribute.getName();
                 for (String attributeToGetName : attributesToGet) {

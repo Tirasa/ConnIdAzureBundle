@@ -160,14 +160,11 @@ public final class AzureAttributes {
         if (value != null) {
             if (clazz == boolean.class || clazz == Boolean.class) {
                 attributeBuilder.addValue(Boolean.class.cast(value));
-            } else if (value instanceof List<?>) {
-                ArrayList<?> list = new ArrayList<>((List<?>) value);
-                if (list.size() > 1) {
-                    for (Object elem : list) {
-                        doBuildAttributeFromClassField(elem, name, clazz);
+            } else if (value instanceof List<?> list) {
+                for (Object elem : list) {
+                    if (elem != null) {
+                        attributeBuilder.addValue(elem.toString());
                     }
-                } else if (!list.isEmpty()) {
-                    attributeBuilder.addValue(list.get(0).toString());
                 }
             } else {
                 attributeBuilder.addValue(value.toString());
